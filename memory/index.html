@@ -63,8 +63,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 /* hero */
 .hero{min-height:100vh;display:flex;align-items:flex-end;padding-block:120px 9vh}
-.hero-copy{max-width:720px;display:flex;flex-direction:column;gap:28px}
-.hero h1{font-size:clamp(50px,7.6vw,128px);letter-spacing:-.05em;line-height:.9}
+.hero-copy{max-width:1000px;display:flex;flex-direction:column;gap:26px}
+.hero h1{font-size:clamp(40px,5.4vw,88px);letter-spacing:-.045em;line-height:.98}
+.hero .lead{max-width:54ch}
+.bon{display:flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);margin-top:-4px}
+.bon img{height:20px;width:auto;display:block}
 .for{display:flex;align-items:center;gap:14px;font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sub)}
 .for img{height:14px;width:auto}
 .cue{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:14px}
@@ -75,7 +78,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .signals{height:260vh;position:relative}
 .signals .stick{position:sticky;top:0;height:100vh;display:flex;align-items:center;padding-block:80px 40px}
 .words{display:flex;flex-direction:column;gap:2px}
-.words span{display:block;font-family:var(--f-display);font-size:clamp(40px,6.4vw,104px);letter-spacing:-.045em;line-height:.98;color:rgba(238,240,250,.16);transition:color .5s}
+.words span{display:block;font-family:var(--f-display);font-size:clamp(32px,5vw,80px);letter-spacing:-.045em;line-height:.98;color:rgba(238,240,250,.16);transition:color .5s}
 .words span.on{color:var(--fg)}
 .words span.last.on{color:var(--gap)}
 .sig-note{margin-top:30px;max-width:44ch}
@@ -720,8 +723,9 @@ footer .inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
 <section class="hero wrap" data-scene="0" data-dim="0" data-chap="Prologue">
   <div class="inner"><div class="hero-copy">
     <div class="for">Prepared for <img src="img/formative_light.png" alt="Formative"></div>
-    <h1>Every class leaves a trace.</h1>
-    <p class="lead">A booking. A check-in. A cover swapped an hour before. A lead that called back. An order for a broken machine. This is what happens to them inside a growing fitness group, and what they could become.</p>
+    <h1>Formative Memory.<br>One live record of how the whole group runs.</h1>
+    <p class="bon">Built on <img src="img/surpluss_mark_light.png" alt=""> Surpluss Core</p>
+    <p class="lead">Every booking, check-in, cover and order already leaves a trace in one of your systems. Surpluss Core joins them into one checked record, so you can see what is happening across all four brands, and what needs a decision.</p>
     <div class="cue"><i></i>Scroll</div>
   </div></div>
 </section>
@@ -749,11 +753,11 @@ footer .inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
 </section>
 
 <main class="story">
-<section class="signals wrap" data-scene="1" data-dim=".42" data-chap="Signals" id="signals">
+<section class="signals wrap" data-scene="1" data-dim=".42" data-chap="What you record" id="signals">
   <div class="stick"><div class="inner">
-    <p class="lab" style="margin-bottom:22px">01 · The signals</p>
-    <div class="words" id="words"><span>Bookings.</span><span>Check-ins.</span><span>Covers.</span><span>Credits.</span><span>Leads.</span><span>Orders.</span><span class="last">Every week.</span></div>
-    <p class="lead sig-note">A boutique group writes thousands of small records every day. Together they describe exactly how the business is doing. Apart, they describe almost nothing.</p>
+    <p class="lab" style="margin-bottom:22px">01 · What Formative already records</p>
+    <div class="words" id="words"><span>Class bookings.</span><span>Check-ins at the door.</span><span>Coach covers.</span><span>Member credits.</span><span>New leads.</span><span>Purchase orders.</span><span class="last">All in different systems.</span></div>
+    <p class="lead sig-note">Formative already records everything that happens in its studios. But it sits in separate systems for bookings, members, payroll and finance, so nobody sees the whole picture at once.</p>
   </div></div>
 </section>
 
@@ -2323,9 +2327,10 @@ if (hasST){
 /* typewriter headlines: section headings type in as they arrive; step headings retype when their step turns on */
 function prepType(h){
   if (h._ch) return h._ch;
-  const txt = h.textContent.trim(); h.setAttribute('aria-label', txt); h.textContent = '';
+  h.querySelectorAll('br').forEach(b => b.replaceWith(' \u2028 '));
+  const txt = h.textContent.trim().replace(/\s+/g, ' '); h.setAttribute('aria-label', txt.replace(/ ?\u2028 ?/g, ' ')); h.textContent = '';
   const chars = [];
-  txt.split(' ').forEach((w, wi, arr) => { const ws = document.createElement('span'); ws.className = 'tw-w'; ws.setAttribute('aria-hidden', 'true');
+  txt.split(' ').forEach((w, wi, arr) => { if (w === '\u2028'){ h.appendChild(document.createElement('br')); return; } const ws = document.createElement('span'); ws.className = 'tw-w'; ws.setAttribute('aria-hidden', 'true');
     [...w].forEach(c => { const sp = document.createElement('span'); sp.textContent = c; sp.style.opacity = 0; ws.appendChild(sp); chars.push(sp); });
     h.appendChild(ws); if (wi < arr.length - 1) h.appendChild(document.createTextNode(' ')); });
   const car = document.createElement('span'); car.className = 'car'; car.setAttribute('aria-hidden', 'true'); car.style.opacity = 0;
