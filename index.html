@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Formative Memory</title>
+<link rel="icon" href="/assets/surpluss-icon-navy.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500&family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#F5F6FA; --ink:#0E1230; --sub:#555A77; --mute:#6B708C; --line:#E1E3EC; --field:#FFFFFF;
+  --ind:#2B33C9; --err:#B4233A;
+  --f-display:'Space Grotesk',Inter,system-ui,sans-serif;
+  --f-text:Inter,system-ui,-apple-system,sans-serif;
+  --f-mono:'Geist Mono',ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-text);-webkit-font-smoothing:antialiased;overflow:hidden}
+#s{position:fixed;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated;pointer-events:none}
+.page{position:relative;z-index:1;height:100%;display:grid;grid-template-rows:auto 1fr auto;
+  padding:max(28px,env(safe-area-inset-top,0px)) max(40px,env(safe-area-inset-right,0px)) max(28px,env(safe-area-inset-bottom,0px)) max(40px,env(safe-area-inset-left,0px))}
+header{display:flex;align-items:center;gap:16px}
+header .ic{height:30px;width:auto;display:block}
+header .x{font-family:var(--f-mono);font-size:12px;color:var(--mute)}
+header .fm{height:14px;width:auto;display:block}
+main{display:flex;align-items:center}
+.panel{width:min(440px,100%);display:flex;flex-direction:column;opacity:0;transform:translateY(14px);transition:opacity 1s cubic-bezier(.2,.8,.2,1) .5s,transform 1.2s cubic-bezier(.2,.8,.2,1) .5s}
+.ready .panel{opacity:1;transform:none}
+.lab{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 26px}
+h1{font-family:var(--f-display);font-weight:400;font-size:clamp(44px,5.4vw,76px);letter-spacing:-.045em;line-height:.96;margin:0 0 22px}
+.intro{margin:0 0 44px;font-size:16.5px;color:var(--sub);max-width:34ch}
+form{display:flex;flex-direction:column;gap:12px}
+.flab{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:500;color:var(--ink)}
+.flab span{font-weight:400;color:var(--mute)}
+.code{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.code input{width:100%;height:64px;border:1px solid var(--line);background:var(--field);border-radius:10px;text-align:center;
+  font:500 26px/1 var(--f-mono);color:var(--ink);caret-color:var(--ind);outline:none;padding:0;
+  transition:border-color .2s,box-shadow .2s,transform .2s}
+.code input:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(14,18,48,.08)}
+.code input.f{border-color:#C9CCDA}
+.bad .code input{border-color:var(--err)}
+.bad .code{animation:shake .42s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+button{margin-top:10px;height:56px;border:0;border-radius:10px;background:var(--ink);color:#fff;font:500 15px/1 var(--f-text);
+  display:flex;align-items:center;justify-content:space-between;padding:0 20px;cursor:pointer;transition:background .2s,opacity .2s}
+button:hover{background:#1B2150}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:2px solid var(--ind);outline-offset:3px}
+button svg{width:18px;height:18px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+button:hover:not(:disabled) svg{transform:translateX(3px)}
+.msg{min-height:20px;margin:6px 0 0;font-size:13.5px;color:var(--mute)}
+.bad .msg{color:var(--err)}
+footer{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+footer .lock{width:190px;height:auto;display:block}
+@media (max-width:860px){
+  .page{padding-inline:max(22px,env(safe-area-inset-left,0px)) max(22px,env(safe-area-inset-right,0px))}
+  main{align-items:flex-end;padding-bottom:20px}
+  .panel{background:rgba(245,246,250,.92);border:1px solid var(--line);border-radius:16px;padding:26px 22px 22px}
+  .lab{margin-bottom:18px}
+  .intro{margin-bottom:28px;font-size:15.5px}
+  .code{gap:8px}.code input{height:56px;font-size:22px}
+  footer{display:none}
+  .page{grid-template-rows:auto 1fr}
+}
+@media (prefers-reduced-motion:reduce){.panel{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="s" aria-hidden="true"></canvas>
+<div class="page">
+  <header><img class="ic" src="/assets/surpluss-icon-navy.png" alt="The Surpluss"><span class="x">×</span><img class="fm" src="/assets/formative-navy.png" alt="Formative"></header>
+  <main>
+    <section class="panel" aria-labelledby="t">
+      <p class="lab">Private preview</p>
+      <h1 id="t">Formative Memory</h1>
+      <p class="intro">A private preview, prepared by The Surpluss for Formative.</p>
+      <form id="f" novalidate>
+        <label class="flab" for="c0">Access code <span>6 digits</span></label>
+        <div class="code" id="code">
+          <input id="c0" inputmode="numeric" autocomplete="one-time-code" aria-label="Digit 1">
+          <input inputmode="numeric" maxlength="1" aria-label="Digit 2">
+          <input inputmode="numeric" maxlength="1" aria-label="Digit 3">
+          <input inputmode="numeric" maxlength="1" aria-label="Digit 4">
+          <input inputmode="numeric" maxlength="1" aria-label="Digit 5">
+          <input inputmode="numeric" maxlength="1" aria-label="Digit 6">
+        </div>
+        <button type="submit" id="go" disabled><span>Enter</span><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h12M10 4l5 5-5 5"/></svg></button>
+        <p class="msg" id="msg" role="status" aria-live="polite">Your Surpluss contact can share the code.</p>
+      </form>
+    </section>
+  </main>
+  <footer><img class="lock" src="/assets/surpluss-lock-navy.png" alt="The Surpluss. Visibility. Intelligence. Sovereignty."></footer>
+</div>
+<script>
+/* ---- the code boxes ---- */
+(function(){
+  const form = document.getElementById('f'), ins = [...document.querySelectorAll('.code input')], go = document.getElementById('go'), msg = document.getElementById('msg');
+  const val = () => ins.map(i => i.value).join('');
+  const sync = () => { ins.forEach(i => i.classList.toggle('f', !!i.value)); go.disabled = val().length !== 6; };
+  const fill = (start, s) => { s = s.replace(/\D/g, ''); for (let k = 0; k < s.length && start + k < 6; k++) ins[start + k].value = s[k]; ins[Math.min(5, start + s.length)].focus(); sync(); if (val().length === 6) form.requestSubmit(); };
+  ins.forEach((inp, i) => {
+    inp.addEventListener('input', () => { const v = inp.value.replace(/\D/g, ''); if (v.length > 1){ inp.value = ''; fill(i, v); return; } inp.value = v; if (v && i < 5) ins[i + 1].focus(); form.classList.remove('bad'); sync(); if (val().length === 6) form.requestSubmit(); });
+    inp.addEventListener('keydown', e => { if (e.key === 'Backspace' && !inp.value && i > 0){ ins[i - 1].value = ''; ins[i - 1].focus(); sync(); e.preventDefault(); }
+      if (e.key === 'ArrowLeft' && i > 0) ins[i - 1].focus(); if (e.key === 'ArrowRight' && i < 5) ins[i + 1].focus(); });
+    inp.addEventListener('paste', e => { e.preventDefault(); fill(i, (e.clipboardData || window.clipboardData).getData('text')); });
+    inp.addEventListener('focus', () => inp.select());
+  });
+  let busy = false;
+  form.addEventListener('submit', async e => {
+    e.preventDefault(); if (busy || val().length !== 6) return; busy = true; go.disabled = true; msg.textContent = 'Checking…';
+    try {
+      const r = await fetch('/api/login', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({code:val()}), credentials:'same-origin'});
+      if (r.ok){ msg.textContent = 'Opening Formative Memory…'; document.body.classList.add('leaving'); window.S && window.S.leave(); setTimeout(() => location.href = '/memory/', 700); return; }
+      form.classList.remove('bad'); void form.offsetWidth; form.classList.add('bad');
+      msg.textContent = r.status === 429 ? 'Too many attempts. Try again in a minute.' : 'That code did not match. Check it and try again.';
+      ins.forEach(i => i.value = ''); sync(); ins[0].focus();
+    } catch (err){ msg.textContent = 'Could not reach the server. Try again.'; }
+    busy = false; sync();
+  });
+  setTimeout(() => ins[0].focus({preventScroll:true}), 1400);
+})();
+
+/* ---- the S: an ordered-dither print of The Surpluss mark that gathers on arrival ---- */
+(function(){
+  const cv = document.getElementById('s'), x = cv.getContext('2d'), img = new Image();
+  const off = document.createElement('canvas'), ox = off.getContext('2d', {willReadFrequently:true});
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const B8 = [0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,3,35,11,43,1,33,9,41,51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21].map(v => (v + .5)/64);
+  // light print: paper, then three inks from pale indigo to navy
+  const PAL = [null, [214,217,250], [124,131,236], [43,51,201], [14,18,48]];
+  let W = 0, H = 0, dpr = 1, t0 = 0, mx = -1e4, my = -1e4, lmx = -1e4, lmy = -1e4, leaving = 0, last = 0;
+  const hash = (i, j) => { const v = Math.sin(i*127.1 + j*311.7)*43758.5453; return v - Math.floor(v); };
+  const ease = t => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
+  function size(){ dpr = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr); }
+  function geom(){
+    const mob = W < 860, mh = mob ? H*.5 : H*1.16, mw = mh*532/856;
+    const cx = mob ? W*.5 : Math.max(W*.66, 440 + mw*.42), cy = mob ? H*.35 : H*.5;
+    return {mx: cx - mw/2, my: cy - mh/2, mw, mh, cell: mob ? 4 : (W > 1600 ? 6 : 5), fade: mob ? .8 : 1};
+  }
+  function frame(now){
+    requestAnimationFrame(frame);
+    if (now - last < 30) return; last = now;
+    if (!t0) t0 = now; const t = (now - t0)/1000;
+    const g = geom(), intro = RM ? 1 : ease((t - .1)/2.4), sc = RM ? 0 : 1 - ease((t - .05)/1.6);
+    const px = RM ? g.cell : Math.exp(Math.log(30) + (Math.log(g.cell) - Math.log(30))*ease((t - .25)/2.2));
+    const cw = Math.ceil(W/px), ch = Math.ceil(H/px);
+    if (off.width !== cw || off.height !== ch){ off.width = cw; off.height = ch; }
+    ox.clearRect(0, 0, cw, ch); ox.imageSmoothingEnabled = true;
+    ox.drawImage(img, g.mx/px, g.my/px, g.mw/px, g.mh/px);
+    const id = ox.getImageData(0, 0, cw, ch), d = id.data;
+    lmx += (mx - lmx)*.12; lmy += (my - lmy)*.12;
+    const pcx = lmx/px, pcy = lmy/px, pr = 150/px, T = RM ? 0 : t;
+    const tone = (i, j, a) => {
+      // a slow band of light moves down through the print; the pointer opens a soft lens of paper
+      const f = .5 + .5*Math.sin(j/ch*5.2 + i/cw*1.4 - T*.55);
+      let v = a*(.5 + .5*f)*intro*g.fade*(1 - leaving);
+      const dx = i - pcx, dy = j - pcy, q = (dx*dx + dy*dy)/(pr*pr); if (q < 1) v *= .35 + .65*q;
+      return Math.min(4, Math.floor(v*4.2 + B8[(j & 7)*8 + (i & 7)] - .08));
+    };
+    x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, cv.width, cv.height);
+    if (sc > .002){
+      const s = px*dpr, R = Math.max(W, H)*.5*dpr, ccx = (g.mx + g.mw/2)/px, ccy = (g.my + g.mh/2)/px;
+      for (let j = 0; j < ch; j++) for (let i = 0; i < cw; i++){ const a = d[(j*cw + i)*4 + 3]/255; if (a < .05) continue;
+        const lv = tone(i, j, a); if (lv <= 0) continue; const c = PAL[lv], h1 = hash(i, j), h2 = hash(j + 7, i + 3);
+        const ang = Math.atan2(j - ccy, i - ccx) + (h2 - .5)*1.8, k = sc*sc*(.2 + h1)*R;
+        x.globalAlpha = 1 - sc*.6*h1; x.fillStyle = `rgb(${c})`;
+        x.fillRect(i*s + Math.cos(ang)*k, j*s + Math.sin(ang)*k, s - Math.max(1, s*.14), s - Math.max(1, s*.14)); }
+      x.globalAlpha = 1;
+    } else {
+      for (let j = 0; j < ch; j++) for (let i = 0; i < cw; i++){ const q = (j*cw + i)*4, a = d[q + 3]/255;
+        if (a < .05){ d[q + 3] = 0; continue; } const lv = tone(i, j, a); if (lv <= 0){ d[q + 3] = 0; continue; }
+        const c = PAL[lv]; d[q] = c[0]; d[q + 1] = c[1]; d[q + 2] = c[2]; d[q + 3] = 255; }
+      ox.putImageData(id, 0, 0); x.imageSmoothingEnabled = false; x.drawImage(off, 0, 0, cw*px*dpr, ch*px*dpr);
+    }
+  }
+  window.S = { leave(){ const s = performance.now(); (function k(n){ leaving = Math.min(1, (n - s)/650); if (leaving < 1) requestAnimationFrame(k); })(s); } };
+  addEventListener('resize', size);
+  addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; if (lmx < -1e3){ lmx = mx; lmy = my; } }, {passive:true});
+  addEventListener('pointerleave', () => { mx = my = -1e4; });
+  size();
+  img.onload = () => { document.body.classList.add('ready'); requestAnimationFrame(frame); };
+  img.src = '/assets/s-mask.png';
+})();
+</script>
+</body>
+</html>
